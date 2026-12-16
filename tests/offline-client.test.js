@@ -1,4 +1,4 @@
-﻿import test from 'node:test';
+import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,writeFile,mkdtemp,rm} from 'node:fs/promises';
 import {scryptSync,webcrypto} from 'node:crypto';
@@ -19,13 +19,14 @@ test('static password login, guest voting, immutable ballots and user imports wo
  install('fetch',async url=>{requests.push(String(url));return {ok:true,json:async()=>structuredClone(String(url).endsWith('users.json')?backup:event)};});
  try{
   const source=(await readFile(resolve(project,'src/offline-client.js'),'utf8')).replaceAll('import.meta.env.VITE_OFFLINE',"'true'").replaceAll('import.meta.env.BASE_URL',"'/holiday-awards/'").replaceAll(/'\.\.\/shared\/([^']+)'/g,(_match,name)=>JSON.stringify(pathToFileURL(resolve(project,'shared',name)).href));
-  await writeFile(resolve(directory,'client.mjs'),source);
+  await writeFile(resolve(directory,'client.mjs'),source.replace("'./browser-admin.js'",JSON.stringify(pathToFileURL(resolve(project,'src/browser-admin.js')).href)));
   const {offlineApi,currentVoteId,importBrowserUsers}=await import(pathToFileURL(resolve(directory,'client.mjs')).href);
   assert.equal(await verifyBrowserPassword(password,hash),true);assert.equal(await verifyBrowserPassword('wrong',hash),false);
   const login=(name,pass=password)=>offlineApi('/login',{body:JSON.stringify({login:name,password:pass})});
   await assert.rejects(offlineApi('/me'),/Сначала/);
   await assert.rejects(login('person1','wrong'),/Неверный/);
   assert.equal((await login('PERSON1')).id,1);
+  await assert.rejects(offlineApi('/admin/ceremony-status'),/организатору/);
   await assert.rejects(offlineApi('/export'),/восемь/);
   const put=(id,ranking)=>offlineApi('/ballots/'+id,{method:'PUT',body:JSON.stringify({ranking,comment:'Мои мысли'})});
   await assert.rejects(put(1,[{userId:1},{userId:2},{userId:3}]),/кроме себя/);
@@ -45,6 +46,10 @@ test('static password login, guest voting, immutable ballots and user imports wo
   for(let id=1;id<=8;id++)await put(id,[{userId:1},{userId:2},{userId:3}]);
   assert.equal((await offlineApi('/export')).voter.id,99);
   await login('root');await assert.rejects(put(1,ranking),/Организатор/);
+  assert.equal((await offlineApi('/admin/ceremony-status')).importedFiles,0);
+  assert.equal((await offlineApi('/admin/import-votes',{method:'POST',body:JSON.stringify({files:[file]})})).added,8);
+  assert.equal((await offlineApi('/admin/ceremony-status')).importedFiles,1);
+  await assert.rejects(offlineApi('/admin/ceremony/start',{method:'POST',body:'{}'}),/13/);
   assert.equal((await offlineApi('/admin/users-backup')).users.length,10);
   const replacement=structuredClone(backup);replacement.users[0].name='Новое имя';
   assert.equal((await importBrowserUsers(replacement)).users,10);await assert.rejects(offlineApi('/me'),/Сначала/);

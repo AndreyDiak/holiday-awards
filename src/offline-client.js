@@ -1,3 +1,4 @@
+import {browserAdminApi,browserAdminClosed} from './browser-admin.js';
 import {RANK_POINTS,canVote} from '../shared/voting-rules.js';
 import {COMMENT_LIMIT} from '../shared/ballot-comments.js';
 import {createVoteFile,validateRanking} from '../shared/vote-file.js';
@@ -74,7 +75,7 @@ export async function offlineApi(path,options={}){
  if(path==='/logout'){window.sessionStorage.removeItem(sessionKey(event));return {ok:true};}
  const user=session(event),publicAccount=publicUser(user);
  if(path==='/me')return publicAccount;
- if(path==='/state')return {user:publicAccount,participants:event.participants,voters:event.voters,users:user.role==='root'?event.users.map(publicUser):undefined,nominations:event.nominations,closed:false,seed:'',music:null,eventId:event.eventId,ballots:canVote(user)?readBallots(event,user.id):[]};
+ if(path==='/state')return {user:publicAccount,participants:event.participants,voters:event.voters,users:user.role==='root'?event.users.map(publicUser):undefined,nominations:event.nominations,closed:user.role==='root'?browserAdminClosed(event):false,seed:'',music:null,eventId:event.eventId,ballots:canVote(user)?readBallots(event,user.id):[]};
  if(path==='/export'){
   if(!canVote(user))throw new Error('Организатор не участвует в голосовании.');
   return createVoteFile(event,user.id,readBallots(event,user.id),{identityProof:accountProof(event.eventId,user.passwordHash)});
@@ -90,7 +91,7 @@ export async function offlineApi(path,options={}){
    const created={id:Math.max(...event.users.map(person=>person.id))+1,login,name,role,passwordHash:await hashBrowserPassword(body.password),avatar:null};
    await saveUsers(event,[...event.users,created]);return publicUser(created);
   }
-  throw new Error('Подсчёт результатов и импорт голосов доступны в локальной панели.');
+  return browserAdminApi(event,path,options);
  }
  const match=path.match(/^\/ballots\/(\d+)$/);
  if(match&&options.method==='PUT'){

@@ -25,3 +25,4 @@
 .browser-user-list>div{display:grid;grid-template-columns:1fr 1fr auto;gap:1rem;align-items:center;padding:1rem;border:.0625rem solid #ffffff20;border-radius:.65rem;background:#ffffff05}
 .browser-user-list span,.browser-user-list small{color:var(--muted);overflow-wrap:anywhere}
 @media(max-width:40em){.browser-user-list>div{grid-template-columns:1fr}.users-backup-toolbar{justify-content:stretch}.users-backup-toolbar>div,.users-backup-toolbar button{width:100%}}
+.browser-user-list>div{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}.browser-user-list>div>strong{min-width:8rem}.browser-user-list>div>.avatar{width:2.8rem;height:2.8rem}.browser-user-list>div>small{margin-left:auto}
