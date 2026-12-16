@@ -1,0 +1,102 @@
+
+.shell.ballot-shell{max-width:90rem;min-height:100svh;padding-inline:clamp(1rem,4vw,4rem)}
+.ballot-shell>header{position:relative;margin-bottom:0}
+.ballot-page{max-width:76rem;margin:0 auto;padding:2.5rem 0 5rem}
+.ballot-back{border:0;background:transparent;color:#e5dfc9;padding:.5rem 0;font-size:.95rem;cursor:pointer}
+.ballot-page-head{display:flex;justify-content:space-between;align-items:center;gap:2rem;margin:1.75rem 0 2.5rem}
+.ballot-kicker{font-size:.75rem;letter-spacing:.13em;text-transform:uppercase;color:#dcc393}
+.ballot-page h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(2.5rem,4.5vw,4rem);line-height:1.04;font-weight:600;letter-spacing:-.02em;color:#faf1de;margin:.5rem 0 .8rem;outline:none}
+.ballot-description{font-size:1.1rem;color:#e4d9c8;margin:0;line-height:1.5}
+.ballot-context{max-width:42rem;color:#b8b0bc;font-size:.9rem}
+.ballot-stamp{flex-shrink:0;border:.0625rem solid #dcc39366;border-radius:50%;width:7.5rem;aspect-ratio:1;display:grid;place-content:center;text-align:center;transform:rotate(12deg);font-size:.65rem;letter-spacing:.16em;line-height:1.9;color:#dcc393}
+.ballot-workspace{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(17rem,1fr);gap:clamp(1.5rem,4vw,4rem);align-items:start}
+.ballot-ranking{min-width:0}
+.ranking-heading{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.ballot-page h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:2rem;line-height:1.2;margin:0;color:#f7ecd5}
+.ranking-heading>span{border:.0625rem solid #d5bd8a55;border-radius:2rem;padding:.3rem .8rem;color:#e5d19f;font-size:.85rem}
+.ranking-hint{margin:.5rem 0 1.3rem;color:#bcb2c3;font-size:.85rem}
+.ballot-slots{list-style:none;padding:0;margin:0;display:grid;gap:.7rem}
+.ballot-slot{position:relative;min-width:0;border:.0625rem solid #e6d6ad44;border-radius:.65rem;background:linear-gradient(120deg,#f8f2e7,#e7dabd);color:#354237;box-shadow:inset 0 .0625rem #fff, .15rem .22rem 0 #9e8760,0 .5rem 1rem #0005;transition:box-shadow .16s,background .16s}
+.ballot-slot.empty{background:#211e2cbd;border:.0625rem dashed #e2d0aa55;color:#d4cbb9;box-shadow:inset 0 .1rem .5rem #0002}
+.slot-line{min-height:4.15rem;display:flex;align-items:center;gap:.8rem;padding:.45rem .8rem}
+.slot-number{width:2.1rem;flex-shrink:0;font:600 1.8rem/1 'Cormorant Garamond',Georgia,serif;color:#96805b}
+.ballot-slot:first-child .slot-number{color:#b88b2d}
+.slot-content{flex:1;min-width:0}
+.slot-points{display:grid;text-align:center;min-width:2.3rem;font-size:1.15rem;font-weight:600;color:#817052}
+.slot-points small{font-size:.6rem;font-weight:400}
+.empty .slot-points{color:#b1a58f}
+.empty-slot{border:0;background:transparent;color:#bfb5c8;width:100%;text-align:left;padding:.8rem 0;font-size:.9rem}
+.empty-slot:not(:disabled){color:#f3dda9;cursor:pointer}
+.slot-remove{border:0;background:none;color:#766a55;font-size:1.3rem;cursor:pointer;padding:.3rem}
+.ballot-person{position:relative;min-width:0;width:100%;display:flex;flex-direction:column;align-items:center;gap:.65rem;padding:.65rem .65rem .85rem;background:linear-gradient(135deg,#fff9ed,#e4d5b6);border:.0625rem solid #fff4d1;border-radius:.3rem;box-shadow:.15rem .2rem 0 #9e8760,0 .6rem 1.1rem #0005;color:#344337;cursor:grab;touch-action:none;transform:rotate(-1deg)}
+.ballot-person:nth-child(even){transform:rotate(1.5deg)}
+.ballot-person strong{font-size:1rem;line-height:1.2;overflow-wrap:anywhere;max-width:100%}
+.ballot-portrait{display:grid;place-items:center;flex-shrink:0;width:100%;aspect-ratio:1;overflow:hidden;background:hsl(var(--portrait-hue) 22% 72%);color:#344337;font:600 3rem/1 'Cormorant Garamond',Georgia,serif;border-radius:.15rem}
+.ballot-portrait img{width:100%;height:100%;object-fit:cover}
+.ballot-person.compact{flex-direction:row;transform:none;padding:0;gap:.7rem;background:transparent;box-shadow:none;border:0;text-align:left}
+.compact .ballot-portrait{width:2.8rem;aspect-ratio:1;font-size:1.5rem;border-radius:.25rem}
+.compact strong{flex:1}
+.person-grip{color:#9e8e70;font-size:1rem}
+.ballot-person:not(.compact) .person-grip{position:absolute;right:.7rem;bottom:.6rem}
+.ballot-person:not(.compact) strong{padding-right:.7rem}
+.ballot-person:disabled{opacity:1;cursor:default}
+.ballot-person.selected{outline:.15rem solid #c8a556;outline-offset:.2rem}
+.ballot-person.in-flight{opacity:.25}
+.slot-comment{display:flex;flex-wrap:wrap;gap:.4rem 1rem;padding:0 .9rem .65rem 3.8rem}
+.slot-comment>button{border:0;background:none;color:#716b59;padding:0;font-size:.72rem;cursor:pointer}
+.slot-comment label{flex-basis:100%;font-size:.75rem;color:#625b4b}
+.slot-comment textarea{background:#ffffff80;color:#344337;border:.0625rem solid #b5a888;width:100%;font-size:.9rem;margin-top:.4rem}
+.ballot-casting{position:sticky;top:1.5rem;padding:1.5rem;border:.0625rem solid #dfcfaa33;border-radius:1rem;background:linear-gradient(135deg,#25232ed9,#171622d9);box-shadow:0 1rem 2rem #0003;min-width:0;backdrop-filter:blur(.8rem)}
+.casting-heading h2{margin:.5rem 0}
+.casting-heading p,.santa-lottery p,.casting-touch-hint{color:#c3b9c9;font-size:.8rem;line-height:1.6}
+.ballot-people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem .8rem;margin:1.5rem 0}
+.santa-lottery{border-top:.0625rem solid #d9c59633;padding-top:1.3rem;margin-top:1.5rem}
+.santa-lottery button,.ballot-return{width:100%;background:#dfd3b7;color:#364738;border:.0625rem solid #f3e7c7;border-radius:2rem;padding:.8rem 1rem;box-shadow:inset 0 .1rem #fff7,0 .2rem 0 #897c5c;font-size:.95rem;font-weight:600;cursor:pointer}
+.santa-lottery button:disabled{opacity:.5;cursor:default}
+.santa-lottery p{margin:.7rem 0 0;text-align:center}
+.casting-touch-hint{margin:1rem 0 0;color:#a89bae;font-size:.72rem}
+.ballot-return{font-size:.8rem}
+.casting-complete{text-align:center;padding:2rem 1rem;color:#e8d8b8}
+.casting-complete>span{font-size:3rem;color:#dedba4}
+.casting-complete h3{font:600 2rem 'Cormorant Garamond',Georgia,serif;margin:.5rem}
+.casting-complete p,.casting-empty{font-size:.85rem;line-height:1.6;color:#bdb2c5}
+.ballot-page .drop-hover{outline:.15rem solid #f3d48e;outline-offset:.2rem;box-shadow:0 0 1.5rem #f3d48e44}
+.ballot-drag-preview{width:8rem;background:#f4ead5;padding:.5rem;border-radius:.3rem;box-shadow:0 1.3rem 2rem #0009;transform:rotate(5deg);color:#344337;text-align:center}
+.ballot-drag-preview strong{display:block;padding:.5rem 0;font-size:1rem}
+.ballot-live{min-height:1.4em;font-size:.85rem;color:#e0d0ad;margin:1rem 0}
+.ballot-save-bar{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;padding:1.4rem 0;border-top:.0625rem solid #d9c59644}
+.ballot-save-bar p{font-size:.95rem;color:#f0e2c9;margin:0}
+.ballot-save-bar small{display:block;margin-top:.5rem;color:#b6aabd;font-size:.75rem}
+.ballot-save-bar button{flex-shrink:0}
+.ballot-notice{background:#282434e6;border:.0625rem solid #d8c49b44;padding:1rem;border-radius:.6rem;color:#e0d5c0;font-size:.9rem}
+.ballot-page button:focus-visible{outline:.15rem solid #e4c47f;outline-offset:.2rem}
+@media(max-width:55em){.ballot-workspace{grid-template-columns:minmax(0,1.2fr) minmax(14rem,1fr);gap:1.2rem}.ballot-casting{padding:1rem}.ballot-people{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:38em){.ballot-page{padding-top:1.5rem}.ballot-workspace{grid-template-columns:minmax(0,1fr)}.ballot-casting{position:static;grid-row:1}.ballot-people{grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem}.ballot-person{padding:.35rem .35rem .6rem}.ballot-person strong{font-size:.75rem}.ballot-person:not(.compact) .person-grip{display:none}.ballot-person:not(.compact) strong{padding-right:0}.ballot-page-head{gap:1rem;margin:1rem 0 1.5rem}.ballot-stamp{display:none}.ballot-save-bar{flex-direction:column;align-items:stretch}.slot-line{gap:.5rem;padding:.4rem .6rem}.slot-number{width:1.6rem;font-size:1.5rem}.slot-comment{padding-left:2.7rem}.compact strong{font-size:1rem}.casting-heading p{margin-bottom:0}.casting-touch-hint{font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){.ballot-slot{transition:none}}
+
+.ballot-shell > header > .festive-garland{left:calc(50% - 50vw);right:auto;width:100vw;bottom:-1rem}
+
+/* Empty and occupied targets reserve identical geometry. */
+.ballot-slot{height:6.15rem;display:grid;grid-template-rows:4.15rem minmax(0,1fr)}
+.ballot-slot .slot-line{height:4.15rem;min-height:0}
+.ballot-slot .slot-remove{width:1.6rem;flex:0 0 1.6rem}
+.ballot-slot .compact strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ballot-slot .slot-comment{min-height:0;align-items:start;flex-wrap:nowrap;overflow:hidden;padding-bottom:.5rem}
+.ballot-slot .slot-comment>button{line-height:1.2;text-align:left;max-height:2.4em;overflow:hidden}
+.ballot-people{grid-auto-rows:auto;align-items:stretch}
+.ballot-pool-cell{aspect-ratio:.77;min-width:0;position:relative}
+.ballot-pool-cell>.ballot-person{height:100%;display:grid;grid-template-rows:minmax(0,1fr) 2.4em;gap:.5rem;align-content:stretch}
+.ballot-pool-cell .ballot-portrait{height:100%;aspect-ratio:auto;min-height:0}
+.ballot-pool-cell .ballot-person strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;align-self:center}
+.ballot-pool-cell:nth-child(even)>.ballot-person{transform:rotate(1.5deg)}
+.ballot-pool-placeholder{height:100%;border:.0625rem dashed #e2d0aa33;border-radius:.3rem;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:.5rem;gap:.5rem;color:#c7bca9;background:#ffffff03}
+.ballot-pool-placeholder>span{font-size:1.5rem;color:#c4cba0}
+.ballot-pool-placeholder strong{font-size:.85rem;line-height:1.2;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ballot-pool-placeholder small{font-size:.65rem;line-height:1.2;color:#ac9db3}
+.ballot-pool-status{height:2.8em;overflow:hidden;margin:.5rem 0 0;font-size:.8rem;line-height:1.4;color:#c3b9c9}
+.ballot-comment-dialog{max-width:34rem}
+.ballot-comment-dialog textarea{margin:.5rem 0}
+.ballot-comment-dialog>.primary{float:right}
+@media(max-width:38em){.ballot-pool-cell{aspect-ratio:.72}.ballot-pool-cell>.ballot-person{gap:.3rem}.ballot-pool-placeholder{gap:.25rem;padding:.3rem}.ballot-pool-placeholder strong{font-size:.7rem}.ballot-pool-placeholder small{font-size:.6rem}.ballot-slot .slot-comment{padding-left:2.7rem}}
+
+.ballot-ranking>.ranking-heading{margin-bottom:1.3rem}

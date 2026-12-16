@@ -1,0 +1,27 @@
+
+.vote-export-panel{position:relative;z-index:2;flex:0 0 auto;width:min(34rem,100%);margin:1.5rem auto 1rem;padding:1rem 1.25rem;border:.0625rem solid #dfcfaa44;border-radius:.9rem;background:#231f2fd9;text-align:center}
+.vote-download-button{min-height:3rem;padding:.75rem 1.25rem;border:.0625rem solid #c9d28d;border-radius:.65rem;background:linear-gradient(135deg,#e8edb0,#c7d18c);color:#354b36;font-size:.95rem;font-weight:700;box-shadow:0 .15rem 0 #738355}
+.vote-download p{margin:.75rem 0 0;font-size:.8rem;line-height:1.5;color:#c5bacc}
+.vote-download .vote-download-error{color:#ffb6b6}
+.completion-thanks .vote-download{margin-bottom:1rem}
+.completion-thanks .vote-download-button{width:100%;background:linear-gradient(135deg,#55704f,#354e3c);color:#fff4d8;border-color:#354d3a}
+.completion-thanks .vote-download p{color:#726b58}
+.completion-thanks .thanks-done{background:transparent;color:#536047;box-shadow:none;border-color:#a9aa8b;font-size:.8rem}
+.offline-tools form{display:flex;align-items:end;gap:1rem;flex-wrap:wrap}
+.offline-tools form>label{flex:1;min-width:min(100%,18rem)}
+.offline-invitations{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem;margin:1.5rem 0}
+.offline-invitations input{font-size:.75rem}
+.offline-import{margin-top:2rem;padding-top:1.25rem;border-top:.0625rem solid #ffffff20}
+.login-film>.offline-login{display:grid;grid-template-columns:minmax(0,1fr);padding:1.5rem}
+.offline-login .login-panel{justify-self:center}
+
+.users-backup-toolbar{display:flex;justify-content:flex-end;margin-bottom:1.2rem}
+.users-backup-import{margin-top:1.1rem;text-align:center}
+.login-film .users-backup-import .file-button{font-size:.72rem;color:#59664d;border-color:#a6ac8b80;background:transparent}
+.login-film .users-backup-import .notice{font-size:.75rem}
+.browser-backup-actions{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem}
+.browser-backup-actions .users-backup-import{margin:0}
+.browser-user-list{display:grid;gap:.6rem;margin-top:1.5rem}
+.browser-user-list>div{display:grid;grid-template-columns:1fr 1fr auto;gap:1rem;align-items:center;padding:1rem;border:.0625rem solid #ffffff20;border-radius:.65rem;background:#ffffff05}
+.browser-user-list span,.browser-user-list small{color:var(--muted);overflow-wrap:anywhere}
+@media(max-width:40em){.browser-user-list>div{grid-template-columns:1fr}.users-backup-toolbar{justify-content:stretch}.users-backup-toolbar>div,.users-backup-toolbar button{width:100%}}

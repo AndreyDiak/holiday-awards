@@ -1,0 +1,415 @@
+/* Photo tickets: content-driven sizes, wrapping columns and no viewport scaling. */
+.layout-memories {
+  --layout-gap: 1.5rem;
+  --pinned-size: 8rem;
+}
+.layout-memories > .board-shell {
+  width: 100%; max-width: 100rem; height: auto; min-height: 100svh;
+  display: block; padding: 0 1.5rem 2rem;
+}
+.layout-memories > .board-shell > header {
+  position: relative; z-index: 4; height: auto; min-height: 4.75rem;
+  padding-block: .9rem; flex-wrap: wrap; gap: 1rem;
+}
+.board-shell > header .brand,
+.board-shell > header nav,
+.board-shell > header .user-menu { position: relative; z-index: 2; }
+.voting-board { display: block; min-height: 0; }
+.voting-board .hero {
+  width: 100%; max-width: 72rem; min-height: 0; margin: 0 auto;
+  padding: 1rem 0 1.25rem; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 1rem 2rem;
+}
+.voting-board .hero > div:first-child {
+  display: block; min-width: 0; max-width: 100%;
+}
+.voting-board .hero .eyebrow,
+.voting-board .hero-tags { display: none; }
+.voting-board .hero h1 {
+  margin: 0 0 .4rem; font-size: 2.25rem; line-height: 1.1;
+  white-space: normal; letter-spacing: -.04em;
+}
+.voting-board .intro { margin: 0; font-size: .9375rem; line-height: 1.5; }
+.voting-board .hero .memory-controls { align-self: center; }
+.voting-board .nomination-section {
+  container: nomination-board / inline-size;
+  display: block; width: 100%; max-width: 72rem; min-height: 0;
+  margin: 0 auto; padding: 1.5rem 0 1rem;
+}
+.voting-board .nomination-grid {
+  display: grid; width: 100%; max-width: none; min-height: 0; margin: 0;
+  grid-template-columns: minmax(0, 18rem); grid-template-rows: none;
+  grid-auto-rows: auto; justify-content: center; align-items: start;
+  gap: 3rem var(--layout-gap); flex: none;
+}
+.voting-board .nomination-scene {
+  position: relative; display: block; width: 100%; height: auto;
+  min-width: 0; min-height: 0; aspect-ratio: auto; perspective: none;
+}
+.voting-board .nomination-scene .photo-ticket {
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center;
+  gap: .625rem; width: 100%; height: auto; min-height: 0; aspect-ratio: 1;
+  padding: 1rem; overflow: visible; text-align: center; box-sizing: border-box;
+  color: #423e32; background: #efe7d9;
+  border: .0625rem solid #f8f2e7; border-radius: .875rem;
+  box-shadow: inset 0 .0625rem 0 #fff8, .125rem .25rem .375rem #0002, 0 .625rem .875rem -.5rem #0008;
+  transform: none; transform-style: flat;
+  transition: box-shadow .18s ease, background .18s ease, border-color .18s ease;
+}
+
+/* Each ticket is clipped to the wire at its own grid position. */
+.ticket-scene::before {
+  content: ''; position: absolute; top: -1rem;
+  left: calc(var(--layout-gap) / -2); right: calc(var(--layout-gap) / -2);
+  height: 1rem; border-top: .125rem solid #667351; border-radius: 50%;
+  pointer-events: none;
+}
+.ticket-scene::after {
+  content: ''; position: absolute; z-index: 3;
+  top: calc(var(--ticket-drop, 0rem) - 1.375rem); left: calc(50% - .3rem); width: .6rem; height: 1.875rem;
+  border: .0625rem solid #94754e70; border-radius: .125rem;
+  background: linear-gradient(90deg, #c7a06c, #e0c18c 45%, #9d7c50 48%, #c6a575 57%, #d2b37d);
+  box-shadow: .0625rem .125rem .125rem #0004; transform: rotate(-4deg);
+  pointer-events: none;
+}
+.ticket-scene:nth-child(2n)::after { transform: rotate(4deg); }
+.ticket-string-lights { position: absolute; inset: 0; pointer-events: none; }
+.ticket-string-lights i {
+  position: absolute; z-index: 2; top: -.9rem; left: 18%;
+  width: .375rem; height: .625rem; border-radius: 40% 40% 50% 50%;
+  background: #f3cb7c; box-shadow: 0 0 .5rem #ffce6d8c, 0 0 1rem #ffce6d36;
+}
+.ticket-string-lights i + i { left: auto; right: 18%; background: #d89c88; box-shadow: 0 0 .5rem #dc9a7a60; }
+.ticket-string-lights i::before {
+  content: ''; position: absolute; left: .0625rem; right: .0625rem;
+  top: -.125rem; height: .1875rem; background: #596347; border-radius: .0625rem;
+}
+
+/* Warm light garland follows the header edge and its pinned photos. */
+.festive-garland {
+  position: absolute; z-index: 1; left: -1.5rem; right: -1.5rem;
+  bottom: -2rem; height: 2.5rem; pointer-events: none;
+}
+.festive-garland svg { width: 100%; height: 100%; overflow: visible; }
+.festive-garland path { fill: none; stroke: #667351; stroke-width: 2; }
+.festive-bulb {
+  position: absolute; width: .4rem; height: .75rem; border-radius: 40% 40% 50% 50%;
+  background: #f7d596; box-shadow: 0 0 .625rem #ffce6d99, 0 0 1.125rem #ffce6d40;
+}
+.festive-bulb::before { content: ''; position: absolute; top: -.2rem; left: .05rem; width: .3rem; height: .25rem; border-radius: .0625rem; background: #58664d; }
+.festive-bulb.bulb-color-1 { background: #cf9c88; box-shadow: 0 0 .625rem #de9e7770; }
+.festive-bulb.bulb-color-2 { background: #c9cf9a; box-shadow: 0 0 .625rem #c3cf8d70; }
+.header-memories .pinned-photo,
+.corner-memories .pinned-photo { width: 8rem; animation: none; }
+.header-memories .pinned-photo figcaption,
+.corner-memories .pinned-photo figcaption {
+  height: auto; min-height: 2rem; padding: .2rem;
+  white-space: normal; font-size: .75rem; text-align: center; line-height: 1.15;
+}
+.header-memories .photo-header-left { left: 0; }
+.header-memories .photo-header-right { right: 0; }
+@container nomination-board (min-width: 31.5rem) {
+  .voting-board .nomination-grid { grid-template-columns: repeat(2, minmax(0, 18rem)); }
+}
+@container nomination-board (min-width: 58rem) {
+  .voting-board .nomination-grid { grid-template-columns: repeat(4, minmax(0, 18rem)); }
+}
+@media (min-width: 70em) {
+  .voting-board .hero,
+  .voting-board .nomination-section { width: calc(100% - 18rem); }
+  .header-memories { display: block; }
+}
+@media (max-width: 69.9375em) {
+  .header-memories, .corner-memories { display: none; }
+}
+@media (max-width: 43.75em) {
+  .layout-memories > .board-shell { padding-inline: 1.25rem; }
+  .board-shell > header nav { order: 3; width: 100%; margin: 0; }
+  .board-shell > header nav + .user-menu { margin-left: auto; }
+  .voting-board .hero h1 { font-size: 2rem; }
+  .voting-board .intro { font-size: .875rem; }
+  .voting-board .hero > .memory-controls { width: auto; }
+  .festive-garland { left: -1.25rem; right: -1.25rem; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .voting-board .nomination-scene .photo-ticket:hover {
+    background: #f8efdf; transform: none;
+    box-shadow: inset 0 .0625rem 0 #fff, 0 .25rem .375rem #0004, 0 .875rem 1.25rem -.5rem #0008;
+  }
+  .voting-board .nomination-scene .photo-ticket:hover .card-bottom { background: #304537; }
+  .voting-board .nomination-scene .photo-ticket.is-voted:hover .card-bottom { background: #cbd9bf; }
+}
+.voting-board .nomination-scene .photo-ticket:active { background: #e9ddc9; transform: none; }
+
+/* Full-width garland, with tickets hanging on cords of different lengths. */
+.memory-layout { overflow-x: clip; }
+.board-shell > header .festive-garland {
+  left: 50%; right: auto; width: 100vw; max-width: none;
+  transform: translateX(-50%);
+}
+.voting-board .nomination-scene.ticket-scene {
+  display: flex; flex-direction: column; --ticket-drop: 0rem;
+}
+.voting-board .nomination-scene .photo-ticket {
+  flex: none; margin-block-start: var(--ticket-drop);
+}
+.ticket-emblem {
+  display: grid; place-items: center; align-self: flex-start;
+  width: 3rem; height: 3rem; margin: .25rem;
+  font-size: 2rem; line-height: 1;
+  background: #e6d5aa80; border: .0625rem dashed #9f81544d;
+  border-radius: 50%;
+}
+.ticket-string-lights::before {
+  content: ''; position: absolute; z-index: 1;
+  top: -.8rem; left: calc(50% - .03125rem);
+  height: calc(var(--ticket-drop) + .6rem);
+  border-left: .0625rem solid #bca27b;
+  pointer-events: none;
+}
+.header-memories .photo-header-left { top: .25rem; }
+.header-memories .photo-header-right { top: 1.75rem; }
+.header-memories .photo-header-right::before {
+  content: ''; position: absolute; top: -2rem; left: 50%;
+  height: 2rem; border-left: .0625rem solid #c1a982;
+  pointer-events: none;
+}
+@container nomination-board (min-width: 31.5rem) {
+  .voting-board .ticket-scene:nth-child(2n) { --ticket-drop: .9rem; }
+}
+@container nomination-board (min-width: 58rem) {
+  .voting-board .ticket-scene:nth-child(4n + 1) { --ticket-drop: .2rem; }
+  .voting-board .ticket-scene:nth-child(4n + 2) { --ticket-drop: 1.4rem; }
+  .voting-board .ticket-scene:nth-child(4n + 3) { --ticket-drop: .65rem; }
+  .voting-board .ticket-scene:nth-child(4n) { --ticket-drop: 1.85rem; }
+}
+
+/* Each grid row gets one continuous wire from viewport edge to viewport edge. */
+.voting-board .nomination-section { position: relative; }
+.voting-board .nomination-grid { position: relative; z-index: 1; }
+.row-garlands { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.nomination-row-garland {
+  position: absolute; left: 50%; width: 100vw; height: 2.5rem;
+  transform: translateX(-50%); pointer-events: none;
+}
+.nomination-row-garland > .festive-garland {
+  top: 0; bottom: auto; left: 0; right: 0; width: 100%; height: 2.5rem;
+  transform: none;
+}
+.ticket-scene::before,
+.ticket-string-lights i { display: none; }
+.nomination-row-garland::before {
+  content: ''; position: absolute; top: -.5rem; left: 0; right: 0; height: 3rem;
+  background: radial-gradient(ellipse at 50% 40%, #ffd2890a, transparent 75%);
+}
+.festive-garland path {
+  stroke: #8d9162;
+  filter: drop-shadow(0 0 .1875rem #d3bd6c55);
+}
+.festive-bulb {
+  background: #ffe2a6;
+  box-shadow: 0 0 .2rem #fff5d5, 0 0 .7rem #ffd27bba, 0 0 1.6rem #edb96748;
+}
+.festive-bulb.bulb-color-1 {
+  background: #edbda0;
+  box-shadow: 0 0 .2rem #ffddc6ae, 0 0 .65rem #e8ad83a1, 0 0 1.4rem #d78c5833;
+}
+.festive-bulb.bulb-color-2 {
+  background: #dde4ac;
+  box-shadow: 0 0 .2rem #f7ffd0bd, 0 0 .65rem #d5de91a1, 0 0 1.4rem #acba6b33;
+}
+.nomination-row-garland .row-photo {
+  position: absolute; z-index: 2; top: var(--photo-drop); width: 7.5rem;
+  opacity: 1; animation: none; transform: rotate(var(--photo-angle));
+  transform-origin: 50% 0;
+  box-shadow: inset 0 .0625rem 0 #fff8, .0625rem .1875rem .25rem #0005, 0 .4375rem .6875rem -.375rem #0008;
+}
+.row-photo-left { --photo-drop: 1rem; --photo-angle: -5deg; }
+.row-photo-right { --photo-drop: 2rem; --photo-angle: 5deg; }
+.row-photo > .photo-tape { display: none; }
+.nomination-row-garland .row-photo::before {
+  content: ''; position: absolute; top: calc(-1 * var(--photo-drop)); left: 50%;
+  height: var(--photo-drop); border-left: .0625rem solid #bca27b;
+}
+.nomination-row-garland .row-photo::after {
+  content: ''; position: absolute; top: -1.375rem; left: calc(50% - .3rem);
+  width: .6rem; height: 1.875rem; border: .0625rem solid #94754e70;
+  border-radius: .125rem;
+  background: linear-gradient(90deg, #c7a06c, #e0c18c 45%, #9d7c50 48%, #c6a575 57%, #d2b37d);
+  box-shadow: .0625rem .125rem .125rem #0004;
+}
+.nomination-row-garland .row-photo figcaption {
+  height: auto; min-height: 2.125rem; padding: .2rem;
+  font-size: .75rem; line-height: 1.15; white-space: normal; text-align: center;
+}
+
+/* Three vertical zones: upper photos, centered nominations, lower photo string. */
+.layout-memories > .board-shell {
+  min-height: 100svh; height: auto; display: flex; flex-direction: column;
+  padding-bottom: 0;
+}
+.layout-memories > .board-shell > header { flex: 0 0 auto; }
+.voting-board {
+  flex: 1 0 auto; display: grid; min-height: 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(min-content, 1fr) auto;
+}
+.voting-board .nomination-section {
+  display: flex; flex-direction: column; justify-content: center;
+  align-self: stretch; min-height: min-content;
+}
+.voting-board .nomination-grid { flex: none; }
+.photo-garland { pointer-events: none; }
+.photo-garland-top {
+  position: absolute; z-index: 3; left: 50%; bottom: 0;
+  width: 100vw; height: 0; transform: translateX(-50%);
+}
+.photo-garland-bottom {
+  position: relative; z-index: 2; left: 50%; width: 100vw; height: 12.5rem;
+  margin-top: 1.5rem; transform: translateX(-50%);
+}
+.photo-garland-bottom > .festive-garland {
+  top: 0; bottom: auto; left: 0; right: 0; width: 100%; transform: none;
+}
+.photo-garland .gallery-photo {
+  position: absolute; z-index: 2; top: var(--photo-drop); left: var(--photo-left);
+  width: 7.5rem; margin: 0; opacity: 1; animation: none;
+  transform: translateX(-50%) rotate(var(--photo-angle));
+  transform-origin: 50% 0;
+  box-shadow: inset 0 .0625rem 0 #fff8, .0625rem .1875rem .25rem #0005, 0 .4375rem .6875rem -.375rem #0008;
+}
+.photo-garland .gallery-photo > .photo-tape { display: none; }
+.photo-garland .gallery-photo::before {
+  content: ''; position: absolute; top: calc(-1 * var(--photo-drop)); left: 50%;
+  height: var(--photo-drop); border-left: .0625rem solid #bca27b;
+}
+.photo-garland .gallery-photo::after {
+  content: ''; position: absolute; top: -1.375rem; left: calc(50% - .3rem);
+  width: .6rem; height: 1.875rem; border: .0625rem solid #94754e70;
+  border-radius: .125rem;
+  background: linear-gradient(90deg, #c7a06c, #e0c18c 45%, #9d7c50 48%, #c6a575 57%, #d2b37d);
+  box-shadow: .0625rem .125rem .125rem #0004;
+}
+.photo-garland .gallery-photo figcaption {
+  height: auto; min-height: 2.125rem; padding: .2rem; white-space: normal;
+  text-align: center; font-size: .75rem; line-height: 1.15;
+}
+@media (max-width: 69.9375em) {
+  .photo-garland-top { display: none; }
+}
+@media (max-width: 48em) {
+  .photo-garland-bottom { height: 10.75rem; }
+  .photo-garland .gallery-photo { width: 6rem; }
+  .photo-garland-bottom .gallery-photo-1,
+  .photo-garland-bottom .gallery-photo-2 { display: none; }
+  .photo-garland-bottom .gallery-photo-0 { left: 50%; }
+  .photo-garland-bottom .gallery-photo-3 { left: 73%; }
+}
+
+/* Square hanging tags: a centered emblem, quiet paper edges and a compact action. */
+.voting-board .nomination-scene .photo-ticket.square-tag { position: relative; }
+.voting-board .nomination-scene .square-tag > * { position: relative; z-index: 1; }
+.voting-board .nomination-scene .photo-ticket.square-tag::before {
+  content: ''; display: block; position: absolute; inset: .35rem;
+  border: .0625rem solid #a48d6930; border-radius: .6rem;
+  pointer-events: none;
+}
+.voting-board .nomination-scene .photo-ticket.square-tag::after {
+  content: ''; display: block; position: absolute; top: .45rem;
+  left: calc(50% - .15625rem); width: .3125rem; height: .3125rem;
+  background: #76664b57; border-radius: 50%; box-shadow: inset 0 .0625rem .125rem #0002;
+  pointer-events: none;
+}
+.voting-board .nomination-scene .square-tag .ticket-emblem {
+  align-self: start; width: 3.25rem; height: 3.25rem; margin: .25rem 0 0;
+  display: grid; place-items: center; font-size: 2.75rem; line-height: 1;
+  background: transparent; border: 0; border-radius: 0;
+  filter: drop-shadow(0 .125rem .0625rem #8e77552b);
+}
+.voting-board .nomination-scene .photo-ticket.square-tag h3 {
+  flex: none; align-self: center; width: 100%; min-height: 0; padding: 0; margin: 0;
+  transform: none; text-shadow: none;
+  font-size: 1.25rem; line-height: 1.15; font-weight: 800;
+  letter-spacing: -.025em; text-align: center; color: #423e32;
+}
+.voting-board .nomination-scene .photo-ticket.square-tag.long-title h3 {
+  font-size: 1rem; line-height: 1.15; letter-spacing: -.015em;
+}
+.voting-board .nomination-scene .photo-ticket.square-tag .card-bottom {
+  display: inline-flex; align-items: center; justify-content: center; transform: none;
+  align-self: end; width: auto; min-height: 2.125rem; padding: .375rem .875rem;
+  margin: 0; border: .0625rem solid #52614a66; border-radius: 10rem;
+  background: transparent; color: #3d5143;
+  font-size: .8125rem; line-height: 1.25; box-shadow: none;
+}
+.voting-board .nomination-scene .square-tag .ticket-complete {
+  position: absolute; top: .75rem; right: .75rem;
+  display: grid; place-items: center; width: 1.25rem; height: 1.25rem;
+  border-radius: 50%; background: #49624c; color: #fff8e9; font-size: .75rem;
+}
+.voting-board .nomination-scene .photo-ticket.square-tag.is-voted {
+  background: #e6e9dc; border-color: #edf2e4;
+}
+@media (hover: hover) and (pointer: fine) {
+  .voting-board .nomination-scene .photo-ticket.square-tag:hover {
+    background: #f7efdf; border-color: #e1cc9f;
+    box-shadow: inset 0 .0625rem 0 #fff, .125rem .3125rem .5rem #0003, 0 .875rem 1.25rem -.5rem #0007;
+  }
+  .voting-board .nomination-scene .photo-ticket.square-tag:hover .card-bottom {
+    background: #3d5143; border-color: #3d5143; color: #fff8e9;
+  }
+}
+
+/* Four larger photos, kept close to the nomination composition. */
+.layout-memories {
+  --hanging-photo-width: 8.5rem;
+  --hanging-photo-gap: 3.125rem;
+}
+.nomination-row-garland .row-photo,
+.photo-garland .gallery-photo { width: var(--hanging-photo-width); }
+.row-photo-left { --photo-angle: -3deg; }
+.row-photo-right { --photo-angle: 3deg; }
+.photo-garland-top .gallery-photo {
+  left: max(5.25rem, calc(50% - min(36rem, calc((min(100vw, 100rem) - 21rem) / 2)) - 7.875rem));
+}
+.photo-garland-bottom { height: 14rem; }
+@media (max-width: 48em) {
+  .photo-garland .gallery-photo { width: 7rem; }
+  .photo-garland-bottom { height: 12.5rem; }
+}
+
+/* User-defined award sections are part of the nomination metadata. */
+.voting-board .nomination-scene .photo-ticket.square-tag.has-category {
+  grid-template-rows: auto auto minmax(0, 1fr) auto; gap: .5rem;
+}
+.voting-board .nomination-scene .square-tag.has-category .ticket-emblem {
+  width: 2.75rem; height: 2.75rem; margin-top: .125rem; font-size: 2.35rem;
+}
+.ticket-category {
+  display: block; min-height: 2.4em; max-width: 100%;
+  font-size: .65rem; line-height: 1.2; font-weight: 600;
+  color: #8a7355; letter-spacing: .01em; text-align: center;
+  overflow-wrap: anywhere;
+}
+.voting-board .nomination-scene .square-tag.has-category h3 {
+  font-size: 1.125rem; line-height: 1.15;
+}
+.ballot-category { margin: 1rem 0 .4rem; color: #d3b9f1; font-size: .875rem; line-height: 1.4; }
+.category-context { margin: 0 0 .75rem; font-size: .875rem; }
+.nomination-edit {
+  display: grid; grid-template-columns: 5rem minmax(0,1fr) minmax(0,1fr) auto;
+  align-items: end; gap: 1rem;
+}
+.nomination-edit .emoji-input { grid-column: 1; grid-row: 1; }
+.nomination-edit .nomination-category-input { grid-column: 2; grid-row: 1; }
+.nomination-edit .nomination-title-input { grid-column: 3; grid-row: 1; }
+.nomination-edit .description-input,
+.nomination-edit .category-context-input { grid-column: 2 / -1; min-width: 0; }
+.nomination-edit > .secondary { grid-column: 4; grid-row: 1; }
+@media (max-width: 48em) {
+  .nomination-edit { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .nomination-edit .nomination-title-input,
+  .nomination-edit .description-input,
+  .nomination-edit .category-context-input { grid-column: 1 / -1; grid-row: auto; }
+  .nomination-edit > .secondary { grid-column: 1 / -1; grid-row: auto; }
+}

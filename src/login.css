@@ -1,0 +1,46 @@
+
+/* A warm invitation card over the shared photo film. */
+.login-film>.login-page{position:relative;z-index:1;min-height:100svh}
+.login-film>.notice{position:relative;z-index:2;margin:0}
+.login-film .cinema-shade{background:linear-gradient(90deg,#19131f80,#19131faa 40%,#19131fca 58%,#19131fec),linear-gradient(0deg,#18102099,transparent 70%)}
+.login-film .login-art{background:linear-gradient(90deg,#1d17252b,#1d172555);border-right:.0625rem solid #f3e0bf17}
+.login-film .login-art h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;letter-spacing:-.04em;text-shadow:0 .1875rem 1rem #0c0819a6}
+.login-film .login-art>p{text-shadow:0 .125rem .375rem #0c0819b3}
+.login-film .login-art .ornament{opacity:.24;color:#dec3f8}
+.login-film .login-panel{position:relative;isolation:isolate;width:min(100% - 3rem,27.5rem);max-width:27.5rem;padding:1.7rem 2rem 1.4rem;margin:2rem 0;background:linear-gradient(135deg,#fffaf0,#ede1c7);color:#354438;border:.0625rem solid #fff9e3;border-radius:1rem;box-shadow:inset 0 0 0 .4rem #fff9,0 .3rem 0 #aa9670,0 1.5rem 3.5rem #08040d66}
+.login-film .login-panel::before{content:'';position:absolute;inset:.65rem;z-index:-1;border:.0625rem solid #c8b89080;border-radius:.5rem;pointer-events:none}
+.login-ticket-meta{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:2rem;padding-bottom:1rem;border-bottom:.0625rem dashed #b6a68199}
+.login-ticket-meta>span:first-child{font-size:.65rem;letter-spacing:.14em;font-weight:700;color:#87714c}
+.login-ticket-star{font-size:1.9rem;line-height:1;color:#bb9147}
+.login-form-heading{margin:1.3rem 0 1.5rem}
+.login-film .login-panel h2{margin:0 0 .5rem;font:600 3rem/1.05 'Cormorant Garamond',Georgia,serif;letter-spacing:-.025em;color:#344639}
+.login-form-heading>p{margin:0;max-width:21rem;font-size:.9rem;line-height:1.5;color:#716b5c}
+.login-film .login-panel form{display:flex;flex-direction:column;gap:1.1rem;margin:0}
+.login-film .login-panel label{font-size:.8rem;line-height:1.2;font-weight:600;gap:.45rem;color:#59604f}
+.login-film .login-panel input{height:3rem;padding:.75rem .9rem;background:#fffdf780;border:.0625rem solid #b8b09c;border-radius:.6rem;color:#344337;font-size:.95rem;box-shadow:inset 0 .1rem .25rem #76654608}
+.login-film .login-panel input::placeholder{color:#999181;opacity:1;font-size:.85rem}
+.login-film .login-panel input:focus-visible{outline:.13rem solid #a68b50;outline-offset:.15rem;border-color:#a68b50}
+.login-password-field{display:grid;gap:.45rem}
+.login-password-input{position:relative}
+.login-film .login-panel .login-password-input input{padding-right:3.2rem}
+.login-reveal{position:absolute;inset:.4rem .4rem .4rem auto;min-width:2.2rem;width:2.2rem;display:grid;place-items:center;padding:.3rem;border:0;border-radius:.35rem;background:transparent;color:#60705d;font-size:.7rem;font-weight:600}
+.login-reveal:hover:not(:disabled){background:#ddd5be66}
+.login-film .login-submit{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:3.2rem;margin-top:.3rem;padding:.75rem 1.1rem;border:.0625rem solid #334b3c;border-radius:.6rem;background:linear-gradient(135deg,#4c6750,#344d3e);color:#fff7e6;box-shadow:inset 0 .08rem #ffffff20,0 .15rem 0 #24392d;font-size:.9rem}
+.login-film .login-submit:hover:not(:disabled){background:linear-gradient(135deg,#59755c,#3c5847)}
+.login-submit>span:last-child{font-size:1.35rem;font-weight:400;color:#e3dda8;line-height:1}
+.login-film .login-panel button:focus-visible{outline:.13rem solid #a68b50;outline-offset:.2rem}
+.login-film .login-panel .notice.error{margin:0;padding:.7rem .85rem;font-size:.8rem;color:#8f3640;background:#b8485010;border-color:#b8485040}
+
+@media(max-width:43.75em){.login-film>.login-page{display:flex;flex-direction:column;justify-content:center;gap:1rem;padding:1.25rem 0 3rem}.login-film .login-art{min-height:0;padding:.5rem 1.5rem;background:transparent;border:0;display:block;text-align:center;overflow:visible}.login-film .login-art .brand{position:static;font-size:1.25rem}.login-film .login-art>h1,.login-film .login-art>p,.login-film .login-art .ornament,.login-film .login-art .login-bottom{display:none}.login-film .login-panel{width:calc(100% - 2.5rem);max-width:27.5rem;padding:1.4rem 1.5rem 1.2rem;margin:0 auto}.login-film .login-panel h2{font-size:2.7rem}.login-film .cinema-shade{background:linear-gradient(#19131f99,#19131fd9 55%,#19131ff2)}}
+@media(max-height:43.75em) and (min-width:43.8125em){.login-film .login-panel{padding-block:1.25rem;margin:1.5rem 0}.login-form-heading{margin:1rem 0}.login-film .login-art{padding-bottom:4rem}}
+
+.login-film .login-panel>.card-tinsel{position:absolute;z-index:2;top:-.8rem;left:-.15rem;width:calc(100% + .3rem);height:2.4rem;pointer-events:none;filter:drop-shadow(0 .15rem .15rem #26372a55)}
+.login-film .login-panel>.login-ornament{--glass-light:#de8b97;--glass-mid:#a73d58;--glass-dark:#581c37;position:absolute;z-index:3;top:.9rem;right:-1.1rem;display:block;width:4rem;height:4.5rem;pointer-events:none;transform-origin:50% -.9rem;animation:login-bauble-sway 5s ease-in-out infinite alternate}
+.login-ticket-meta{padding-right:2.1rem;line-height:1.5}
+.login-ticket-meta>span:first-child{font-size:.6rem;letter-spacing:.1em}
+.login-form-heading{padding-right:1rem}
+@keyframes login-bauble-sway{from{transform:rotate(-5deg)}to{transform:rotate(4deg)}}
+@media(max-width:43.75em){.login-film .login-panel>.login-ornament{right:-.9rem;transform:scale(.88);animation:none;transform-origin:50% 0}.login-ticket-meta>span:first-child{font-size:.55rem}}
+@media(prefers-reduced-motion:reduce){.login-film .login-panel>.login-ornament{animation:none}}
+
+.login-reveal svg{width:1.25rem;height:1.25rem;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}

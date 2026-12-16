@@ -1,0 +1,37 @@
+{
+    "name":  "holiday-awards",
+    "version":  "0.1.0",
+    "private":  true,
+    "type":  "module",
+    "engines":  {
+                    "node":  "\u003e=22.13"
+                },
+    "scripts":  {
+                    "dev":  "concurrently -k \"npm:dev:server\" \"npm:dev:client\"",
+                    "dev:server":  "node --watch server/index.js",
+                    "dev:client":  "vite --configLoader native --host 0.0.0.0",
+                    "build":  "vite build --configLoader native",
+                    "start":  "node server/index.js",
+                    "test":  "node --test tests/*.test.js",
+                    "build:offline":  "node scripts/prepare-offline.js \u0026\u0026 vite build --configLoader native --mode offline --base ./ --outDir dist-offline",
+                    "dev:offline":  "vite --configLoader native --mode offline --host 127.0.0.1 --port 5174",
+                    "preview:offline":  "vite preview --host 127.0.0.1 --port 4174 --outDir dist-offline",
+                    "export:users":  "node scripts/export-site-data.js",
+                    "build:pages":  "node scripts/prepare-offline.js --snapshot \u0026\u0026 vite build --configLoader native --mode offline --base ./ --outDir dist-offline"
+                },
+    "dependencies":  {
+                         "@dnd-kit/core":  "^6.3.1",
+                         "@dnd-kit/sortable":  "^10.0.0",
+                         "@dnd-kit/utilities":  "^3.2.2",
+                         "@noble/hashes":  "^2.5.0",
+                         "express":  "^5.1.0",
+                         "react":  "^19.0.0",
+                         "react-dom":  "^19.0.0"
+                     },
+    "devDependencies":  {
+                            "@vitejs/plugin-react":  "^4.4.0",
+                            "concurrently":  "^9.1.0",
+                            "jsdom":  "^31.1.0",
+                            "vite":  "^6.3.0"
+                        }
+}

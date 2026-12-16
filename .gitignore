@@ -1,0 +1,15 @@
+node_modules/
+dist/
+data/
+.env
+*.log
+
+.cache/
+
+dist-offline/
+public/offline/
+.env.*
+!.env.offline
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal

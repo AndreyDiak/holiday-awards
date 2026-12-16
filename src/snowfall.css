@@ -1,0 +1,10 @@
+
+.snowfall{position:fixed;inset:0;z-index:6;overflow:hidden;pointer-events:none;user-select:none;contain:strict}
+.snowfall-particle{position:absolute;top:-2rem;width:var(--snow-size);height:var(--snow-size);opacity:var(--snow-opacity);animation:snowfall-descent var(--snow-duration) var(--snow-delay) linear infinite}
+.snowfall-drift{display:block;width:100%;height:100%;animation:snowfall-drift var(--snow-sway) var(--snow-delay) ease-in-out infinite alternate}
+.snowfall svg{display:block;width:100%;height:100%;stroke:#fff8e9;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.snowfall[data-paused="true"] *{animation-play-state:paused}
+@keyframes snowfall-descent{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,calc(100svh + 4rem),0)}}
+@keyframes snowfall-drift{from{transform:translateX(calc(var(--snow-drift) * -1)) rotate(-20deg)}to{transform:translateX(var(--snow-drift)) rotate(55deg)}}
+@media(max-width:44em){.snowfall-particle:nth-child(n+19){display:none}}
+@media(prefers-reduced-motion:reduce){.snowfall{display:none}}
