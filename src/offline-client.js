@@ -37,6 +37,17 @@ async function loadEvent(){
  return eventPromise;
 }
 function storeSession(event,user){window.sessionStorage.setItem(sessionKey(event),JSON.stringify({id:user.id,verifier:fingerprint(user.passwordHash)}));}
+async function publishedVotes(){
+ const indexResponse=await fetch(new URL('offline/votes/index.json',assetBase()),{cache:'no-store'});
+ if(!indexResponse.ok)throw new Error('Не удалось загрузить список файлов голосов.');
+ const names=await indexResponse.json();
+ if(!Array.isArray(names)||names.length!==13||names.some(name=>typeof name!=='string'||!/^[^/\\]+\.json$/i.test(name)))throw new Error('На сайте должен быть комплект из 13 файлов голосов.');
+ return Promise.all(names.map(async name=>{
+  const response=await fetch(new URL('offline/votes/'+encodeURIComponent(name),assetBase()),{cache:'no-store'});
+  if(!response.ok)throw new Error('Не удалось загрузить файл голосов: '+name);
+  return response.json();
+ }));
+}
 function session(event){
  let value;try{value=JSON.parse(window.sessionStorage.getItem(sessionKey(event))||'null');}catch{}
  const user=event.users.find(person=>person.id===value?.id&&fingerprint(person.passwordHash)===value.verifier);
@@ -91,6 +102,7 @@ export async function offlineApi(path,options={}){
    const created={id:Math.max(...event.users.map(person=>person.id))+1,login,name,role,passwordHash:await hashBrowserPassword(body.password),avatar:null};
    await saveUsers(event,[...event.users,created]);return publicUser(created);
   }
+  if(path==='/admin/ceremony/start')return browserAdminApi(event,path,{...options,files:await publishedVotes()});
   return browserAdminApi(event,path,options);
  }
  const match=path.match(/^\/ballots\/(\d+)$/);

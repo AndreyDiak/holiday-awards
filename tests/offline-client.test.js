@@ -55,7 +55,7 @@ test('static password login, guest voting, immutable ballots and user imports wo
   assert.equal((await importBrowserUsers(replacement)).users,10);await assert.rejects(offlineApi('/me'),/Сначала/);
   await login('person1');assert.equal((await offlineApi('/state')).ballots.length,8);assert.equal((await offlineApi('/me')).name,'Новое имя');
   await assert.rejects(importBrowserUsers({...replacement,eventId:'another'}),/другому/);
-  assert.deepEqual(requests,['https://example.github.io/holiday-awards/offline/event.json','https://example.github.io/holiday-awards/users.json']);
+  assert.deepEqual(requests,['https://example.github.io/holiday-awards/offline/event.json','https://example.github.io/holiday-awards/users.json','https://example.github.io/holiday-awards/offline/votes/index.json']);
  }finally{
   dom.window.close();for(const [key,descriptor] of prior){if(descriptor)Object.defineProperty(globalThis,key,descriptor);else delete globalThis[key];}
   await rm(directory,{recursive:true,force:true});

@@ -35,8 +35,8 @@ test('static organizer imports thirteen distinct files atomically, persists fina
   assert.throws(()=>api('/admin/import-votes',{files:[files[12]]}),/сохранить/);localStorage.setItem=previousSet;
   assert.equal(api('/admin/ceremony-status').importedFiles,12);
   api('/admin/import-votes',{files:[files[12]]});
-  assert.deepEqual(api('/admin/ceremony-status'),{requiredFiles:13,importedFiles:13,voterCount:13,ready:true});
-  api('/admin/ceremony/start');assert.equal(browserAdminClosed(event),true);
+  assert.deepEqual(api('/admin/ceremony-status'),{requiredFiles:13,importedFiles:13,voterCount:13,publishedMode:true,ready:true});
+  browserAdminApi(event,'/admin/ceremony/start',{files});assert.equal(browserAdminClosed(event),true);
   const results=api('/admin/results');assert.equal(results.ballots.length,104);assert.equal(results.provisional,false);
   assert.equal(new Set(results.result.awards.map(award=>award.userId)).size,8);
   assert.equal(results.result.matrix.flatMap(row=>row.candidates).reduce((sum,c)=>sum+c.score,0),832);

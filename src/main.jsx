@@ -5,7 +5,6 @@ import {OFFLINE_MODE,offlineApi,currentVoteId} from './offline-client.js';
 
 import {BrowserUsersAdmin} from './BrowserUsersAdmin.jsx';
 import {VoteDownload} from './VoteDownload.jsx';
-import {OfflineTools} from './OfflineTools.jsx';
 import {allVotesComplete} from '../shared/vote-file.js';
 import { CompletionThanks } from './CompletionThanks.jsx';
 import React, { useEffect, useRef, useState } from 'react';
@@ -138,7 +137,7 @@ function PersonEditor({person,run,closed}){
  {choosing&&<Modal title={'Фото для '+person.name} onClose={()=>{if(!avatarBusy)setChoosing(false);}} wide><Notice error>{avatarError}</Notice><AvatarPicker person={person} api={api} onChoose={choose} disabled={avatarBusy}/>{person.avatar&&<button type="button" className="secondary avatar-clear" disabled={avatarBusy} onClick={()=>choose(null)}>Убрать аватарку</button>}</Modal>}</>;
 }
 function Admin({state,refresh,onCeremony}){
- const [tab,setTab]=useState('people'),[error,setError]=useState(''),[message,setMessage]=useState(''),[busy,setBusy]=useState(false);
+ const [tab,setTab]=useState('show'),[error,setError]=useState(''),[message,setMessage]=useState(''),[busy,setBusy]=useState(false);
 
 
  async function run(action){
@@ -150,13 +149,12 @@ function Admin({state,refresh,onCeremony}){
  const guests=electorate.filter(person=>person.role==='voter');
 
  return <section className="admin"><div className="page-heading"><div><p className="eyebrow">ЗА КУЛИСАМИ</p><h1>Пульт праздника.</h1><p className="muted">Собери своих, настрой номинации и приготовь момент славы.</p></div><span className={'status-pill '+(state.closed?'closed':'')}>{state.closed?'Голосование закрыто':'Голосование открыто'}</span></div>
- <div className="admin-tabs">{[['people','Участники'],['files','Файлы голосов'],['show','Награждение']].map(([key,title])=><button key={key} className={tab===key?'active':''} onClick={()=>{setTab(key);setMessage('');setError('');}}>{title}</button>)}</div>
+ <div className="admin-tabs">{[['show','Награждение'],['people','Участники']].map(([key,title])=><button key={key} className={tab===key?'active':''} onClick={()=>{setTab(key);setMessage('');setError('');}}>{title}</button>)}</div>
  <Notice error>{error}</Notice><Notice>{message}</Notice><fieldset className="admin-body" disabled={busy}>
  {tab==='people'&&<><div className="section-heading"><h2>Номинанты <span className="muted">{state.participants.length}/8</span></h2><span>Аватарки из общей коллекции</span></div><p className="muted small">Передай каждому его логин и пароль лично. Имена и аватарки можно менять до закрытия. Состав номинантов фиксируется с первым голосом. Пользователей, которые только голосуют, можно добавлять до закрытия.</p>
  {state.participants.map(p=><PersonEditor key={p.id} person={p} run={run} closed={state.closed}/>)}
  {guests.length>0&&<div className="guest-voters"><h2>Только голосуют <span className="muted">{guests.length}</span></h2>{guests.map(p=><PersonEditor key={p.id} person={p} run={run} closed={state.closed}/>)}</div>}
  {<form className="create-person" onSubmit={e=>{e.preventDefault();const form=e.currentTarget,d=new FormData(form);run(async()=>{await api('/admin/participants',send('POST',Object.fromEntries(d)));form.reset();});}}><h3>Добавить пользователя</h3><div className="form-grid"><label>Участие<select name="role" defaultValue={state.participants.length>=8?'voter':'participant'} key={state.participants.length>=8?'voter':'participant'}><option value="participant" disabled={state.participants.length>=8}>Номинант и голосующий</option><option value="voter">Только голосует</option></select></label><label>Имя<input name="name" required maxLength={60} placeholder="Как зовём в компании"/></label><label>Логин<input name="login" required pattern="[a-zA-Z0-9_-]{2,32}" minLength={2} maxLength={32} placeholder="Латиница, цифры, _ или -"/></label><label>Пароль<input name="password" type="password" required minLength={8} maxLength={128} autoComplete="new-password" placeholder="Не короче 8 символов"/></label><button className="primary">Добавить в тусовку</button></div></form>}</>}
- {tab==='files'&&<OfflineTools api={api} send={send} refresh={refresh}/>}
  {tab==='show'&&<AwardsLaunch api={api} refresh={refresh} onStart={onCeremony}/>}
  </fieldset></section>;
 }

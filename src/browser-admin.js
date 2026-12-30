@@ -26,7 +26,7 @@ function saveRecord(event,record){
 }
 function readiness(event,record){
  const importedFiles=record.files.length;
- return {requiredFiles:REQUIRED_VOTE_FILES,importedFiles,voterCount:event.voters.length,ready:event.voters.length===REQUIRED_VOTE_FILES&&importedFiles===REQUIRED_VOTE_FILES&&event.participants.length===8&&event.nominations.length===8};
+ return {requiredFiles:REQUIRED_VOTE_FILES,importedFiles,voterCount:event.voters.length,publishedMode:true,ready:event.voters.length===REQUIRED_VOTE_FILES&&importedFiles===REQUIRED_VOTE_FILES&&event.participants.length===8&&event.nominations.length===8};
 }
 function ballotsFrom(files){return files.flatMap(file=>file.ballots.map(ballot=>({...ballot,voterId:file.voter.id})));}
 const tieSeed=event=>event.seed||fingerprint('chekhov-slay:assignment:'+event.eventId);
@@ -56,8 +56,9 @@ export function browserAdminApi(event,path,options={}){
  if(path==='/admin/ceremony-status')return readiness(event,record);
  if(path==='/admin/results')return summarize(event,record);
  if(path==='/admin/ceremony/start'){
-  if(!readiness(event,record).ready)throw new Error('Для награждения нужны полные файлы от всех 13 голосующих.');
-  saveRecord(event,{...record,closed:true});return {ok:true};
+  const files=(options.files||[]).map(file=>normalizeFile(event,file));
+  if(files.length!==REQUIRED_VOTE_FILES||new Set(files.map(file=>file.voter.id)).size!==REQUIRED_VOTE_FILES||event.voters.length!==REQUIRED_VOTE_FILES||event.participants.length!==8||event.nominations.length!==8)throw new Error('Для награждения нужны полные файлы от всех 13 голосующих.');
+  saveRecord(event,{...record,files,closed:true});return {ok:true};
  }
  if(path==='/admin/import-votes'){
   const files=(options.body?JSON.parse(options.body):{}).files;
