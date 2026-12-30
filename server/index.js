@@ -2,6 +2,7 @@ import {ceremonyReadiness} from './ceremony-status.js';
 import {generateRehearsal} from './rehearsal.js';
 import {exportUsersBackup} from './users-backup.js';
 import {importVoteFiles,exportParticipantVotes} from './offline-votes.js';
+import {readVoteFolder,voteFolder} from './vote-folder.js';
 import {COMMENT_LIMIT} from '../shared/ballot-comments.js';
 import {RANK_LIMIT,canVote} from '../shared/voting-rules.js';
 import express from 'express';
@@ -175,8 +176,13 @@ app.put('/api/admin/nominations/:id',(req,res)=>{
  res.json({ok:true});
 });
 app.put('/api/admin/music',(req,res)=>{const music=media(req.body.data);putSetting('music',music);res.json({music});});
-app.get('/api/admin/ceremony-status',(_req,res)=>res.json(ceremonyReadiness(db)));
+app.get('/api/admin/ceremony-status',(_req,res)=>res.json({...ceremonyReadiness(db),folderMode:true}));
 app.post('/api/admin/ceremony/start',(_req,res)=>{
+ try{
+ if(setting('closed')!=='true'){
+  if(existsSync(voteFolder))importVoteFiles(db,readVoteFolder(),{replaceAll:true});
+  else if(!ceremonyReadiness(db).ready)readVoteFolder();
+ }
  if(!ceremonyReadiness(db).ready)return fail(res,'Для награждения нужны полные файлы от всех 13 голосующих.',409);
  if(setting('closed')!=='true'){
   const result=assignAwards(nominations(),people(),ballots(),setting('seed'));
@@ -185,6 +191,7 @@ app.post('/api/admin/ceremony/start',(_req,res)=>{
   catch(error){db.exec('ROLLBACK');throw error;}
  }
  res.json({ok:true});
+ }catch(error){fail(res,error.message,409);}
 });
 app.post('/api/admin/rehearsal',(_req,res)=>{
  try{res.json(generateRehearsal(nominations(),people(),voters()));}

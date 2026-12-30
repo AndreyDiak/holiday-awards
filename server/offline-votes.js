@@ -52,7 +52,7 @@ export function prepareOfflineSite(db,dataDir,output=join(project,'.cache','offl
  return {eventId:manifest.eventId,users:backup.users.length};
 
 }
-export function importVoteFiles(db,files){
+export function importVoteFiles(db,files,{replaceAll=false}={}){
  if(!Array.isArray(files)||!files.length||files.length>16)throw new Error('Выбери от одного до шестнадцати файлов.');
  const {manifest,secret}=getOfflineEvent(db);
  const normalized=files.map(file=>{
@@ -62,10 +62,12 @@ export function importVoteFiles(db,files){
   if(!timingSafeEqual(Buffer.from(supplied),Buffer.from(expected)))throw new Error('Данные файла не соответствуют участнику '+result.voter.name+'.');
   return result;
  });
+ if(replaceAll&&(normalized.length!==manifest.voters.length||new Set(normalized.map(file=>file.voter.id)).size!==manifest.voters.length))throw new Error('Для награждения нужны файлы от всех 13 разных голосующих.');
  let added=0,unchanged=0;
  db.exec('BEGIN IMMEDIATE');
  try{
   db.exec('CREATE TABLE IF NOT EXISTS vote_file_imports (voter_id INTEGER PRIMARY KEY REFERENCES users(id), imported_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)');
+  if(replaceAll){db.exec('DELETE FROM ballots; DELETE FROM vote_file_imports');}
   for(const file of normalized)for(const ballot of file.ballots){
    const existing=db.prepare('SELECT ranking_json,comment FROM ballots WHERE voter_id=? AND nomination_id=?').get(file.voter.id,ballot.nominationId);
    if(existing){

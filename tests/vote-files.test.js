@@ -106,3 +106,19 @@ test('ceremony counts thirteen distinct complete imported files and rejects conf
   assert.deepEqual(ceremonyReadiness(db),{requiredFiles:13,importedFiles:13,voterCount:13,ready:true});
  }finally{db.close();}
 });
+
+test('complete folder batch replaces old local ballots and invalid batch leaves them intact',()=>{
+ const db=fixture();
+ try{
+  for(let id=9;id<=13;id++)db.prepare("INSERT INTO users(id,name,role,avatar,login,password_hash) VALUES (?,?,'voter',NULL,?,?)").run(id,'Гость '+id,'guest'+id,'a'.repeat(32)+':'+ 'b'.repeat(128));
+  const {manifest}=getOfflineEvent(db);
+  const files=manifest.voters.map(p=>createVoteFile(manifest,p.id,manifest.nominations.map(n=>({nominationId:n.id,ranking:manifest.participants.filter(c=>c.id!==p.id).slice(0,3).map(c=>({userId:c.id})),comment:''})),{identityProof:accountProof(manifest.eventId,db.prepare('SELECT password_hash FROM users WHERE id=?').get(p.id).password_hash)}));
+  db.prepare('INSERT INTO ballots(voter_id,nomination_id,ranking_json,comment) VALUES (?,?,?,?)').run(1,1,JSON.stringify([{userId:8},{userId:7},{userId:6}]),'старый голос');
+  const before=db.prepare('SELECT ranking_json,comment FROM ballots WHERE voter_id=1 AND nomination_id=1').get();
+  assert.throws(()=>importVoteFiles(db,files.slice(1),{replaceAll:true}),/13 разных/);
+  assert.deepEqual(db.prepare('SELECT ranking_json,comment FROM ballots WHERE voter_id=1 AND nomination_id=1').get(),before);
+  assert.deepEqual(importVoteFiles(db,files,{replaceAll:true}),{added:104,unchanged:0,participants:13});
+  assert.equal(db.prepare('SELECT comment FROM ballots WHERE voter_id=1 AND nomination_id=1').get().comment,'');
+  assert.equal(ceremonyReadiness(db).ready,true);
+ }finally{db.close();}
+});
