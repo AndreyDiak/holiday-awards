@@ -1,0 +1,139 @@
+{
+  "format": "chekhov-slay-votes",
+  "version": 2,
+  "eventId": "2ef8454c-2887-4e36-b123-24c7759a6c9c",
+  "catalogHash": "090356d85c00bf6cf2a3b4da38cb52a29e42b074c067326589515b153bd2eca2",
+  "points": [
+    5,
+    2,
+    1
+  ],
+  "voter": {
+    "id": 4,
+    "name": "Алексей"
+  },
+  "identityProof": "60a0eefc3a8029d5787ce956e823a959ec1150f5bfaf400320bde35c58b39e59",
+  "ballots": [
+    {
+      "nominationId": 1,
+      "ranking": [
+        {
+          "userId": 2
+        },
+        {
+          "userId": 9
+        },
+        {
+          "userId": 5
+        }
+      ],
+      "comment": "Каждый молодец"
+    },
+    {
+      "nominationId": 2,
+      "ranking": [
+        {
+          "userId": 9
+        },
+        {
+          "userId": 5
+        },
+        {
+          "userId": 6
+        }
+      ],
+      "comment": "Все молодцы"
+    },
+    {
+      "nominationId": 3,
+      "ranking": [
+        {
+          "userId": 3
+        },
+        {
+          "userId": 2
+        },
+        {
+          "userId": 9
+        }
+      ],
+      "comment": "Все молодцы"
+    },
+    {
+      "nominationId": 4,
+      "ranking": [
+        {
+          "userId": 5
+        },
+        {
+          "userId": 7
+        },
+        {
+          "userId": 3
+        }
+      ],
+      "comment": "Все молодцы"
+    },
+    {
+      "nominationId": 5,
+      "ranking": [
+        {
+          "userId": 2
+        },
+        {
+          "userId": 5
+        },
+        {
+          "userId": 6
+        }
+      ],
+      "comment": "Потому что им похуй"
+    },
+    {
+      "nominationId": 6,
+      "ranking": [
+        {
+          "userId": 9
+        },
+        {
+          "userId": 3
+        },
+        {
+          "userId": 5
+        }
+      ],
+      "comment": "Сложно, все готовы. Всех люблю!"
+    },
+    {
+      "nominationId": 7,
+      "ranking": [
+        {
+          "userId": 2
+        },
+        {
+          "userId": 5
+        },
+        {
+          "userId": 6
+        }
+      ],
+      "comment": ""
+    },
+    {
+      "nominationId": 8,
+      "ranking": [
+        {
+          "userId": 2
+        },
+        {
+          "userId": 7
+        },
+        {
+          "userId": 3
+        }
+      ],
+      "comment": "Вот так вот"
+    }
+  ],
+  "exportedAt": "2026-12-17T11:52:50.654Z"
+}

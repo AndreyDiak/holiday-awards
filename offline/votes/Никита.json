@@ -1,0 +1,135 @@
+{
+  "format": "chekhov-slay-votes",
+  "version": 2,
+  "eventId": "2ef8454c-2887-4e36-b123-24c7759a6c9c",
+  "catalogHash": "090356d85c00bf6cf2a3b4da38cb52a29e42b074c067326589515b153bd2eca2",
+  "points": [5, 2, 1],
+  "voter": {
+    "id": 6,
+    "name": "Никита"
+  },
+  "identityProof": "45b116c55b47ae8674ae7a46a9cd56b897e72db8b361cce5eb86b33e8bd0b266",
+  "ballots": [
+    {
+      "nominationId": 1,
+      "ranking": [
+        {
+          "userId": 3
+        },
+        {
+          "userId": 2
+        },
+        {
+          "userId": 9
+        }
+      ],
+      "comment": ""
+    },
+    {
+      "nominationId": 2,
+      "ranking": [
+        {
+          "userId": 9
+        },
+        {
+          "userId": 2
+        },
+        {
+          "userId": 4
+        }
+      ],
+      "comment": ""
+    },
+    {
+      "nominationId": 3,
+      "ranking": [
+        {
+          "userId": 3
+        },
+        {
+          "userId": 7
+        },
+        {
+          "userId": 2
+        }
+      ],
+      "comment": ""
+    },
+    {
+      "nominationId": 4,
+      "ranking": [
+        {
+          "userId": 4
+        },
+        {
+          "userId": 2
+        },
+        {
+          "userId": 3
+        }
+      ],
+      "comment": ""
+    },
+    {
+      "nominationId": 5,
+      "ranking": [
+        {
+          "userId": 4
+        },
+        {
+          "userId": 2
+        },
+        {
+          "userId": 9
+        }
+      ],
+      "comment": ""
+    },
+    {
+      "nominationId": 6,
+      "ranking": [
+        {
+          "userId": 9
+        },
+        {
+          "userId": 4
+        },
+        {
+          "userId": 2
+        }
+      ],
+      "comment": "С Ваньком как будто дохуя часов уже пропизжено. Данилов чисто брат по несчастью армейки. Санчоус просто Санчоус. Остальных не дало закинуть"
+    },
+    {
+      "nominationId": 7,
+      "ranking": [
+        {
+          "userId": 9
+        },
+        {
+          "userId": 2
+        },
+        {
+          "userId": 4
+        }
+      ],
+      "comment": ""
+    },
+    {
+      "nominationId": 8,
+      "ranking": [
+        {
+          "userId": 3
+        },
+        {
+          "userId": 2
+        },
+        {
+          "userId": 9
+        }
+      ],
+      "comment": ""
+    }
+  ],
+  "exportedAt": "2026-12-17T05:15:26.747Z"
+}

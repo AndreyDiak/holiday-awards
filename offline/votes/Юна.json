@@ -1,0 +1,139 @@
+{
+  "format": "chekhov-slay-votes",
+  "version": 2,
+  "eventId": "2ef8454c-2887-4e36-b123-24c7759a6c9c",
+  "catalogHash": "090356d85c00bf6cf2a3b4da38cb52a29e42b074c067326589515b153bd2eca2",
+  "points": [
+    5,
+    2,
+    1
+  ],
+  "voter": {
+    "id": 11,
+    "name": "Юна"
+  },
+  "identityProof": "4bccecf77a535debe8cb6f38b0c73944c3cdb4cac7352f80b366a0c7d9fc7c6f",
+  "ballots": [
+    {
+      "nominationId": 1,
+      "ranking": [
+        {
+          "userId": 2
+        },
+        {
+          "userId": 7
+        },
+        {
+          "userId": 4
+        }
+      ],
+      "comment": ""
+    },
+    {
+      "nominationId": 2,
+      "ranking": [
+        {
+          "userId": 2
+        },
+        {
+          "userId": 3
+        },
+        {
+          "userId": 8
+        }
+      ],
+      "comment": ""
+    },
+    {
+      "nominationId": 3,
+      "ranking": [
+        {
+          "userId": 3
+        },
+        {
+          "userId": 7
+        },
+        {
+          "userId": 4
+        }
+      ],
+      "comment": ""
+    },
+    {
+      "nominationId": 4,
+      "ranking": [
+        {
+          "userId": 3
+        },
+        {
+          "userId": 6
+        },
+        {
+          "userId": 5
+        }
+      ],
+      "comment": ""
+    },
+    {
+      "nominationId": 5,
+      "ranking": [
+        {
+          "userId": 5
+        },
+        {
+          "userId": 6
+        },
+        {
+          "userId": 9
+        }
+      ],
+      "comment": ""
+    },
+    {
+      "nominationId": 6,
+      "ranking": [
+        {
+          "userId": 2
+        },
+        {
+          "userId": 4
+        },
+        {
+          "userId": 9
+        }
+      ],
+      "comment": ""
+    },
+    {
+      "nominationId": 7,
+      "ranking": [
+        {
+          "userId": 5
+        },
+        {
+          "userId": 8
+        },
+        {
+          "userId": 4
+        }
+      ],
+      "comment": ""
+    },
+    {
+      "nominationId": 8,
+      "ranking": [
+        {
+          "userId": 6
+        },
+        {
+          "userId": 4
+        },
+        {
+          "userId": 9
+        }
+      ],
+      "comment": ""
+    }
+  ],
+  "exportedAt": "2026-12-20T12:13:26.932Z"
+}

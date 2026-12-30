@@ -1,0 +1,139 @@
+{
+  "format": "chekhov-slay-votes",
+  "version": 2,
+  "eventId": "2ef8454c-2887-4e36-b123-24c7759a6c9c",
+  "catalogHash": "090356d85c00bf6cf2a3b4da38cb52a29e42b074c067326589515b153bd2eca2",
+  "points": [
+    5,
+    2,
+    1
+  ],
+  "voter": {
+    "id": 12,
+    "name": "Даша"
+  },
+  "identityProof": "48b084cd1edc1cc23e938ac308da179f5b3979ee855c405ff2c58bd0dac86020",
+  "ballots": [
+    {
+      "nominationId": 1,
+      "ranking": [
+        {
+          "userId": 2
+        },
+        {
+          "userId": 9
+        },
+        {
+          "userId": 3
+        }
+      ],
+      "comment": "Санечка молодец!"
+    },
+    {
+      "nominationId": 2,
+      "ranking": [
+        {
+          "userId": 7
+        },
+        {
+          "userId": 2
+        },
+        {
+          "userId": 8
+        }
+      ],
+      "comment": "Илюха на американских горках катается из раза в раз, Санечка молодец! Даня развивает свою сюжетную линию"
+    },
+    {
+      "nominationId": 3,
+      "ranking": [
+        {
+          "userId": 3
+        },
+        {
+          "userId": 7
+        },
+        {
+          "userId": 8
+        }
+      ],
+      "comment": "ОчеВидно"
+    },
+    {
+      "nominationId": 4,
+      "ranking": [
+        {
+          "userId": 6
+        },
+        {
+          "userId": 5
+        },
+        {
+          "userId": 4
+        }
+      ],
+      "comment": "Так сказал Дед Мороз"
+    },
+    {
+      "nominationId": 5,
+      "ranking": [
+        {
+          "userId": 7
+        },
+        {
+          "userId": 4
+        },
+        {
+          "userId": 2
+        }
+      ],
+      "comment": "Илюха поймет, Лёха выглядит как мистер похуй, Санечка молодец!"
+    },
+    {
+      "nominationId": 6,
+      "ranking": [
+        {
+          "userId": 2
+        },
+        {
+          "userId": 7
+        },
+        {
+          "userId": 9
+        }
+      ],
+      "comment": "Третье я так чувствую"
+    },
+    {
+      "nominationId": 7,
+      "ranking": [
+        {
+          "userId": 2
+        },
+        {
+          "userId": 7
+        },
+        {
+          "userId": 8
+        }
+      ],
+      "comment": "Я не вспомню почему так проголосовала, но объяснять лень)"
+    },
+    {
+      "nominationId": 8,
+      "ranking": [
+        {
+          "userId": 2
+        },
+        {
+          "userId": 6
+        },
+        {
+          "userId": 3
+        }
+      ],
+      "comment": "Дед выпил таблетки"
+    }
+  ],
+  "exportedAt": "2026-12-17T05:54:57.711Z"
+}
