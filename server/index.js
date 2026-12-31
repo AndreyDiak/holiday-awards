@@ -1,7 +1,8 @@
 import {ceremonyReadiness} from './ceremony-status.js';
 import {generateRehearsal} from './rehearsal.js';
 import {exportUsersBackup} from './users-backup.js';
-import {importVoteFiles,exportParticipantVotes} from './offline-votes.js';
+import {importVoteFiles,exportParticipantVotes,getOfflineEvent} from './offline-votes.js';
+import {applyCeremonyChoice} from '../shared/ceremony-choice.js';
 import {readVoteFolder,voteFolder} from './vote-folder.js';
 import {COMMENT_LIMIT} from '../shared/ballot-comments.js';
 import {RANK_LIMIT,canVote} from '../shared/voting-rules.js';
@@ -179,13 +180,12 @@ app.put('/api/admin/music',(req,res)=>{const music=media(req.body.data);putSetti
 app.get('/api/admin/ceremony-status',(_req,res)=>res.json({...ceremonyReadiness(db),folderMode:true}));
 app.post('/api/admin/ceremony/start',(_req,res)=>{
  try{
- if(setting('closed')!=='true'){
-  if(existsSync(voteFolder))importVoteFiles(db,readVoteFolder(),{replaceAll:true});
-  else if(!ceremonyReadiness(db).ready)readVoteFolder();
- }
+ const hasVoteFiles=existsSync(voteFolder);
+ if(hasVoteFiles)importVoteFiles(db,readVoteFolder(),{replaceAll:true});
+ else if(!ceremonyReadiness(db).ready)readVoteFolder();
  if(!ceremonyReadiness(db).ready)return fail(res,'Для награждения нужны полные файлы от всех 13 голосующих.',409);
- if(setting('closed')!=='true'){
-  const result=assignAwards(nominations(),people(),ballots(),setting('seed'));
+ if(hasVoteFiles||setting('closed')!=='true'){
+  const result=applyCeremonyChoice(assignAwards(nominations(),people(),ballots(),setting('seed')),getOfflineEvent(db).manifest);
   db.exec('BEGIN IMMEDIATE');
   try{putSetting('result',JSON.stringify(result));putSetting('closed','true');db.exec('COMMIT');}
   catch(error){db.exec('ROLLBACK');throw error;}
@@ -201,7 +201,7 @@ app.get('/api/admin/results',(_req,res)=>{
  const all=ballots(), participants=people(), ns=nominations(), saved=setting('result'),electorate=voters(),expectedBallots=electorate.length*ns.length;
  res.json({
   ballots:all,expectedBallots,voterCount:electorate.length, progress:electorate.map(p=>({userId:p.id,completed:all.filter(b=>b.voterId===p.id).length})),
-  result:saved?JSON.parse(saved):participants.length===8?assignAwards(ns,participants,all,setting('seed')):null,
+  result:saved?applyCeremonyChoice(JSON.parse(saved),getOfflineEvent(db).manifest):participants.length===8?assignAwards(ns,participants,all,setting('seed')):null,
   provisional:setting('closed')!=='true', complete:participants.length===8&&all.length===expectedBallots&&electorate.every(voter=>all.filter(b=>b.voterId===voter.id).length===ns.length),
  });
 });
@@ -209,7 +209,7 @@ app.post('/api/admin/close',(_req,res)=>{
  if(setting('closed')==='true')return res.json({ok:true});
  const all=ballots(), participants=people(),expectedBallots=voters().length*nominations().length;
  if(participants.length!==8||all.length!==expectedBallots)return fail(res,'Для финала нужны восемь номинантов и все '+expectedBallots+' рейтингов.',409);
- const result=assignAwards(nominations(),participants,all,setting('seed'));
+ const result=applyCeremonyChoice(assignAwards(nominations(),participants,all,setting('seed')),getOfflineEvent(db).manifest);
  db.exec('BEGIN');
  try{putSetting('result',JSON.stringify(result));putSetting('closed','true');db.exec('COMMIT');}
  catch(error){db.exec('ROLLBACK');throw error;}

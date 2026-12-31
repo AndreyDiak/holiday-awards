@@ -1,4 +1,5 @@
 import {assignAwards} from '../shared/assignment.js';
+import {applyCeremonyChoice} from '../shared/ceremony-choice.js';
 import {normalizeVoteFile} from '../shared/vote-file.js';
 import {accountProof,fingerprint} from '../shared/users-backup.js';
 import {RANK_LIMIT} from '../shared/voting-rules.js';
@@ -32,7 +33,7 @@ function ballotsFrom(files){return files.flatMap(file=>file.ballots.map(ballot=>
 const tieSeed=event=>event.seed||fingerprint('chekhov-slay:assignment:'+event.eventId);
 function summarize(event,record){
  const ballots=ballotsFrom(record.files),status=readiness(event,record);
- return {ballots,expectedBallots:event.voters.length*event.nominations.length,voterCount:event.voters.length,progress:event.voters.map(person=>({userId:person.id,completed:record.files.some(file=>file.voter.id===person.id)?8:0})),result:event.participants.length===8?assignAwards(event.nominations,event.participants,ballots,tieSeed(event)):null,provisional:!record.closed,complete:status.ready};
+ return {ballots,expectedBallots:event.voters.length*event.nominations.length,voterCount:event.voters.length,progress:event.voters.map(person=>({userId:person.id,completed:record.files.some(file=>file.voter.id===person.id)?8:0})),result:event.participants.length===8?(record.closed?applyCeremonyChoice(assignAwards(event.nominations,event.participants,ballots,tieSeed(event)),event):assignAwards(event.nominations,event.participants,ballots,tieSeed(event))):null,provisional:!record.closed,complete:status.ready};
 }
 function randomIndex(maximum){
  const range=0x100000000,limit=range-range%maximum,buffer=new Uint32Array(1);let value;
